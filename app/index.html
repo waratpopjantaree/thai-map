@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>แผนที่ไทยออฟไลน์</title>
+<meta name="theme-color" content="#0b6e5f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<main id="setup" hidden>
+  <img src="icon.png" alt="" width="88" height="88">
+  <h1>แผนที่ไทยออฟไลน์</h1>
+  <p id="setup-text" role="status">กำลังตรวจสอบ…</p>
+  <progress id="setup-bar" max="1" value="0" aria-label="ความคืบหน้าการดาวน์โหลด" hidden></progress>
+  <button id="setup-go" class="primary" hidden>ดาวน์โหลดแผนที่</button>
+</main>
+
+<div id="ui" hidden>
+  <div id="top">
+    <form id="search" role="search">
+      <input id="q" type="search" placeholder="ค้นหาสถานที่ ถนน จังหวัด" aria-label="ค้นหา" autocomplete="off" enterkeyhint="search">
+    </form>
+    <div id="chips" role="group" aria-label="ค้นหาใกล้เคียง"></div>
+  </div>
+  <div id="tools" role="group" aria-label="เครื่องมือ">
+    <button id="b-saved">หมุด</button>
+    <button id="b-measure" aria-pressed="false">วัดระยะ</button>
+    <button id="b-dark" aria-pressed="false">กลางคืน</button>
+    <button id="b-update" hidden>อัปเดต</button>
+  </div>
+  <output id="speed" hidden></output>
+  <section id="sheet" aria-live="polite" hidden></section>
+</div>
+
+<script src="lib/maplibre-gl.js"></script>
+<script src="lib/pmtiles.js"></script>
+<script src="lib/basemaps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
